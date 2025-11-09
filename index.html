@@ -241,13 +241,14 @@
     }
 
     /* Gallery */
-   .gallery {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr); /* Always 4 per row */
-  gap: 15px;
-  margin-top: 30px;
-  justify-items: center;
-}
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      /* Always 4 per row */
+      gap: 15px;
+      margin-top: 30px;
+      justify-items: center;
+    }
 
     .tile {
       position: relative;
@@ -258,25 +259,25 @@
     }
 
     .tile:hover {
-  transform: scale(1.05);
-}
+      transform: scale(1.05);
+    }
 
-  .tile img,
-.tile video {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-  border-radius: 10px;
-  display: block;
-}
+    .tile img,
+    .tile video {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
 
-.video-tile {
-  position: relative;
-}
+    .video-tile {
+      position: relative;
+    }
 
-.video-tile video {
-  cursor: pointer;
-}
+    .video-tile video {
+      cursor: pointer;
+    }
 
     .tile:hover img {
       transform: scale(1.07);
@@ -300,37 +301,40 @@
       gap: 16px;
       margin-top: 20px;
     }
+
     .play-overlay {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 60px;
-  color: white;
-  background: rgba(0, 0, 0, 0.5);
-  border-radius: 50%;
-  padding: 10px 20px;
-  transition: all 0.3s ease;
-  pointer-events: none;
-} 
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 60px;
+      color: white;
+      background: rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
+      padding: 10px 20px;
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
 
-.video-tile:hover .play-overlay {
-  background: rgba(0, 0, 0, 0.8);
-  transform: translate(-50%, -50%) scale(1.1);
-}
+    .video-tile:hover .play-overlay {
+      background: rgba(0, 0, 0, 0.8);
+      transform: translate(-50%, -50%) scale(1.1);
+    }
 
-/* Responsive Design */
-@media (max-width: 992px) {
-  .gallery {
-    grid-template-columns: repeat(2, 1fr); /* 2 per row on tablets */
-  }
-}
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 per row on tablets */
+      }
+    }
 
-@media (max-width: 576px) {
-  .gallery {
-    grid-template-columns: 1fr; /* 1 per row on mobile */
-  }
-}
+    @media (max-width: 576px) {
+      .gallery {
+        grid-template-columns: 1fr;
+        /* 1 per row on mobile */
+      }
+    }
 
     video {
       width: 100%;
@@ -566,7 +570,8 @@
           </div>
           <div class="service">
             <h3>Content Creation</h3>
-            <p class="muted">Turning ideas into scroll-stopping stories! I create visual and written content that speaks your brand’s language.</p>
+            <p class="muted">Turning ideas into scroll-stopping stories! I create visual and written content that speaks
+              your brand’s language.</p>
           </div>
         </div>
       </div>
@@ -581,33 +586,34 @@
     </section>
 
     <section id="portfolio" class="gallery" style="margin-top: 30px;">
-  <div class="tile">
-    <img src="/assets/images/pic1.jpeg" alt="Project 1" onclick="openLightbox(this)" />
-  </div>
-  <div class="tile">
-    <img src="/assets/images/pic2.jpeg" alt="Project 2" onclick="openLightbox(this)" />
-  </div>
-  <div class="tile">
-    <img src="/assets/images/pic3.jpeg" alt="Project 3" onclick="openLightbox(this)" />
-  </div>
-  <div class="tile">
-    <img src="/assets/images/pic4.jpeg" alt="Project 4" onclick="openLightbox(this)" />
-  </div>
-  <div class="tile">
-    <img src="/assets/images/pic5.png" alt="Project 5" onclick="openLightbox(this)" />
-  </div>
-  <div class="tile video-tile">
-    <video src="/assets/videos/video1.mp4" onclick="openLightbox(this)" poster="/assets/images/image_thumbnail.png" controls muted></video>
-    <div class="play-overlay">▶</div>
-  </div>
-</section>
+      <div class="tile">
+        <img src="/assets/images/pic1.jpeg" alt="Project 1" onclick="openLightbox(this)" />
+      </div>
+      <div class="tile">
+        <img src="/assets/images/pic2.jpeg" alt="Project 2" onclick="openLightbox(this)" />
+      </div>
+      <div class="tile">
+        <img src="/assets/images/pic3.jpeg" alt="Project 3" onclick="openLightbox(this)" />
+      </div>
+      <div class="tile">
+        <img src="/assets/images/pic4.jpeg" alt="Project 4" onclick="openLightbox(this)" />
+      </div>
+      <div class="tile">
+        <img src="/assets/images/pic5.png" alt="Project 5" onclick="openLightbox(this)" />
+      </div>
+      <div class="tile video-tile">
+        <video src="/assets/videos/video1.mp4" onclick="openLightbox(this)" poster="/assets/images/image_thumbnail.png"
+          controls muted></video>
+        <div class="play-overlay">▶</div>
+      </div>
+    </section>
 
 
     <div id="portfolio" class="gallery">
-     
+
     </div>
 
-   
+
 
     <section id="contact" class="card" style="margin-top: 30px;">
       <h2>Contact Me</h2>
@@ -724,19 +730,19 @@
     }
 
     document.querySelectorAll('.video-tile').forEach(tile => {
-  const video = tile.querySelector('video');
-  const overlay = tile.querySelector('.play-overlay');
+      const video = tile.querySelector('video');
+      const overlay = tile.querySelector('.play-overlay');
 
-  tile.addEventListener('click', () => {
-    if (video.paused) {
-      overlay.style.display = 'none';
-      video.play();
-    } else {
-      video.pause();
-      overlay.style.display = 'flex';
-    }
-  });
-});
+      tile.addEventListener('click', () => {
+        if (video.paused) {
+          overlay.style.display = 'none';
+          video.play();
+        } else {
+          video.pause();
+          overlay.style.display = 'flex';
+        }
+      });
+    });
   </script>
 
   <!-- Lightbox for image/video preview -->
