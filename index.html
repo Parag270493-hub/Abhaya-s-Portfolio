@@ -241,27 +241,42 @@
     }
 
     /* Gallery */
-    .gallery {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-top: 20px;
-    }
+   .gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Always 4 per row */
+  gap: 15px;
+  margin-top: 30px;
+  justify-items: center;
+}
 
     .tile {
       position: relative;
       overflow: hidden;
       border-radius: 10px;
       cursor: pointer;
+      transition: transform 0.3s ease;
     }
 
-    .tile img {
-      width: 100%;
-      height: 78%;
-      object-fit: cover;
-      transition: transform 0.4s;
-      border-radius: 10px;
-    }
+    .tile:hover {
+  transform: scale(1.05);
+}
+
+  .tile img,
+.tile video {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.video-tile {
+  position: relative;
+}
+
+.video-tile video {
+  cursor: pointer;
+}
 
     .tile:hover img {
       transform: scale(1.07);
@@ -285,6 +300,37 @@
       gap: 16px;
       margin-top: 20px;
     }
+    .play-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 60px;
+  color: white;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  padding: 10px 20px;
+  transition: all 0.3s ease;
+  pointer-events: none;
+} 
+
+.video-tile:hover .play-overlay {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .gallery {
+    grid-template-columns: repeat(2, 1fr); /* 2 per row on tablets */
+  }
+}
+
+@media (max-width: 576px) {
+  .gallery {
+    grid-template-columns: 1fr; /* 1 per row on mobile */
+  }
+}
 
     video {
       width: 100%;
@@ -300,6 +346,7 @@
       border-radius: 12px;
       border: 1px solid var(--form-border);
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      margin-top: 20px;
     }
 
     input,
@@ -533,43 +580,34 @@
       </aside>
     </section>
 
-    <!-- <section id="portfolio" class="card" style="margin-top: 30px;">
-      <h2>Portfolio Highlights</h2>
-      <p class="muted">Click an image to view larger or play videos below.</p>
-      <div class="gallery">
-        <div class="tile"><img src="/assets//images/pic1.jpeg" alt="Project 1"><div class="meta">Brand A</div></div>
-        <div class="tile"><img src="/assets/images/pic2.jpeg" alt="Project 2"><div class="meta">Brand B</div></div>
-        <div class="tile"><img src="assets/images/pic3.jpeg" alt="Project 3"><div class="meta">Brand C</div></div>
-        <div class="tile"><img src="assets/images/pic4.jpeg" alt="Project 4"><div class="meta">Brand D</div></div>
-      </div>
+    <section id="portfolio" class="gallery" style="margin-top: 30px;">
+  <div class="tile">
+    <img src="/assets/images/pic1.jpeg" alt="Project 1" onclick="openLightbox(this)" />
+  </div>
+  <div class="tile">
+    <img src="/assets/images/pic2.jpeg" alt="Project 2" onclick="openLightbox(this)" />
+  </div>
+  <div class="tile">
+    <img src="/assets/images/pic3.jpeg" alt="Project 3" onclick="openLightbox(this)" />
+  </div>
+  <div class="tile">
+    <img src="/assets/images/pic4.jpeg" alt="Project 4" onclick="openLightbox(this)" />
+  </div>
+  <div class="tile">
+    <img src="/assets/images/pic5.png" alt="Project 5" onclick="openLightbox(this)" />
+  </div>
+  <div class="tile video-tile">
+    <video src="/assets/videos/video1.mp4" onclick="openLightbox(this)" poster="/assets/images/image_thumbnail.png" controls muted></video>
+    <div class="play-overlay">▶</div>
+  </div>
+</section>
 
-      <div class="video-wrap">
-        <video controls src="assets/videos/case1.mp4" poster="assets/images/sample1.jpg"></video>
-        <video controls src="assets/videos/case2.mp4" poster="assets/images/sample2.jpg"></video>
-      </div>
-    </section> -->
 
     <div id="portfolio" class="gallery">
-      <div class="tile">
-        <img src="/assets/images/pic1.jpeg" alt="Project 1" onclick="openLightbox(this)" />
-      </div>
-      <div class="tile">
-        <img src="/assets/images/pic2.jpeg" alt="Project 2" onclick="openLightbox(this)" />
-      </div>
-      <div class="tile">
-        <img src="/assets/images/pic3.jpeg" alt="Project 2" onclick="openLightbox(this)" />
-      </div>
-      <div class="tile">
-        <img src="/assets/images/pic4.jpeg" alt="Project 2" onclick="openLightbox(this)" />
-      </div>
-      <div class="tile">
-        <img src="/assets/images/pic5.png" alt="Project 2" onclick="openLightbox(this)" />
-      </div>
+     
     </div>
 
-    <div class="video-wrap">
-      <video src="your-video1.mp4" controls onclick="openLightbox(this)" muted></video>
-    </div>
+   
 
     <section id="contact" class="card" style="margin-top: 30px;">
       <h2>Contact Me</h2>
@@ -684,6 +722,21 @@
       video.pause();
       video.src = "";
     }
+
+    document.querySelectorAll('.video-tile').forEach(tile => {
+  const video = tile.querySelector('video');
+  const overlay = tile.querySelector('.play-overlay');
+
+  tile.addEventListener('click', () => {
+    if (video.paused) {
+      overlay.style.display = 'none';
+      video.play();
+    } else {
+      video.pause();
+      overlay.style.display = 'flex';
+    }
+  });
+});
   </script>
 
   <!-- Lightbox for image/video preview -->
